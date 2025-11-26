@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatórios - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Relatórios</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html">🏠 Início</a></li>
+        <li><a href="products.html">📦 Produtos</a></li>
+        <li><a href="sales.html">💰 Vendas</a></li>
+        <li><a href="create-product.html">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html">� Scanner</a></li>
+        <li><a href="reports.html" class="active">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📊 Relatórios</h1>
+
+    <div class="card">
+      <h2 class="card__title">Gerar Relatório</h2>
+
+      <form id="gerarRelatorioForm" class="form">
+        <div class="form__group">
+          <label for="tipoRelatorio" class="form__label">Tipo de Relatório:</label>
+          <select id="tipoRelatorio" class="form__input">
+            <option value="vendas">Vendas</option>
+            <option value="estoque">Estoque</option>
+            <option value="desempenho">Desempenho Geral</option>
+          </select>
+        </div>
+
+        <button type="submit" class="form__submit">Gerar Relatório</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Resultado</h2>
+      <canvas id="graficoRelatorio" style="max-height: 400px;"></canvas>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Gerenciar Funcionários</h2>
+
+      <form id="gerenciarFuncionariosForm" class="form">
+        <div class="form__group">
+          <label for="nomeFuncionario" class="form__label">Nome do Funcionário:</label>
+          <input
+            type="text"
+            id="nomeFuncionario"
+            class="form__input"
+            required
+          >
+        </div>
+
+        <div class="form__group">
+          <label for="cargoFuncionario" class="form__label">Cargo:</label>
+          <input
+            type="text"
+            id="cargoFuncionario"
+            class="form__input"
+            required
+          >
+        </div>
+
+        <button type="submit" class="form__submit">Adicionar Funcionário</button>
+      </form>
+
+      <div style="margin-top: 1.5rem;">
+        <h3>Funcionários Cadastrados:</h3>
+        <ul class="listaFuncionarios" style="list-style: none; padding: 0;">
+          <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+            <strong>João da Silva</strong> - Vendedor
+          </li>
+          <li style="padding: 0.5rem 0; border-bottom: 1px solid var(--color-border);">
+            <strong>Maria Oliveira</strong> - Gerente de Estoque
+          </li>
+          <li style="padding: 0.5rem 0;">
+            <strong>Carlos Pereira</strong> - Assistente Administrativo
+          </li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/reports.js"></script>
+</body>
+</html>

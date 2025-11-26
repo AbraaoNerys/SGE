@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Produto - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Criar Produto</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html">🏠 Início</a></li>
+        <li><a href="products.html">📦 Produtos</a></li>
+        <li><a href="sales.html">💰 Vendas</a></li>
+        <li><a href="create-product.html" class="active">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html">🔍 Scanner</a></li>
+        <li><a href="reports.html">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <div class="card" style="max-width: 600px;">
+      <h1 class="page-title">Criar Novo Produto</h1>
+
+      <form id="createProductForm" class="form">
+        <div class="form__group">
+          <label for="productBarcode" class="form__label">Código de Barras (opcional):</label>
+          <input
+            type="text"
+            id="productBarcode"
+            class="form__input"
+            placeholder="Deixe em branco para gerar automaticamente"
+          >
+        </div>
+
+        <div class="form__group">
+          <label for="productName" class="form__label">Nome do Produto:</label>
+          <input
+            type="text"
+            id="productName"
+            class="form__input"
+            required
+          >
+        </div>
+
+        <div class="form__group">
+          <label for="productPrice" class="form__label">Preço:</label>
+          <input
+            type="number"
+            id="productPrice"
+            class="form__input"
+            step="0.01"
+            min="0"
+            required
+          >
+        </div>
+
+        <div class="form__group">
+          <label for="productQuantity" class="form__label">Quantidade em Estoque:</label>
+          <input
+            type="number"
+            id="productQuantity"
+            class="form__input"
+            min="0"
+            required
+          >
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="form__submit">Criar Produto</button>
+          <button type="button" class="btn btn-danger" id="backBtn" style="padding: 0.5rem 1rem; margin-top: 0;">Cancelar</button>
+        </div>
+      </form>
+
+      <div id="successMessage" class="alert alert-success" style="display: none; margin-top: 1rem;">
+        ✓ Produto criado com sucesso!
+      </div>
+    </div>
+
+    <div class="card" style="max-width: 600px;">
+      <h2 class="card__title">Últimos Produtos Criados</h2>
+      <ul id="latestProductsList" style="list-style: none; padding: 0;">
+        <li style="color: var(--color-text-secondary);">Nenhum produto criado ainda</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/validation.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/create-product.js"></script>
+</body>
+</html>

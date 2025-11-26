@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Produtos</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html">🏠 Início</a></li>
+        <li><a href="products.html" class="active">📦 Produtos</a></li>
+        <li><a href="sales.html">💰 Vendas</a></li>
+        <li><a href="create-product.html">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html">� Scanner</a></li>
+        <li><a href="reports.html">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">📦 Lista de Produtos</h1>
+
+    <div class="card">
+      <h2 class="card__title">Produtos Cadastrados</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Código de Barras</th>
+            <th>Nome</th>
+            <th>Preço</th>
+            <th>Quantidade</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="productBody">
+          <tr>
+            <td colspan="5" style="text-align: center; color: var(--color-text-secondary);">Carregando...</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" style="padding: 1rem; text-align: center;">
+              <button id="addProductBtn" class="btn btn-primary">Adicionar Novo Produto</button>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 class="card__title">Resumo de Produtos</h2>
+        <ul>
+          <li><strong>Total:</strong> 25</li>
+          <li><strong>Ativos:</strong> 20</li>
+          <li><strong>Inativos:</strong> 5</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card__title">Estoque Baixo</h2>
+        <ul>
+          <li>Produto D – 3 unidades</li>
+          <li>Produto E – 5 unidades</li>
+          <li>Produto F – 7 unidades</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/products.js"></script>
+</body>
+</html>

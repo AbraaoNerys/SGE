@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Dashboard</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html" class="active">🏠 Início</a></li>
+        <li><a href="products.html">📦 Produtos</a></li>
+        <li><a href="sales.html">💰 Vendas</a></li>
+        <li><a href="create-product.html">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html">� Scanner</a></li>
+        <li><a href="reports.html">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Bem-vindo ao Dashboard</h1>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2 class="card__title">📊 Resumo Rápido</h2>
+        <ul style="list-style: none; padding: 0;">
+          <li style="padding: 0.5rem 0;"><strong>Total de Produtos:</strong> <span id="totalProducts">0</span></li>
+          <li style="padding: 0.5rem 0;"><strong>Usuário:</strong> <span id="currentUser">-</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card__title">📈 Gráfico de Vendas</h2>
+        <canvas id="graficoDesempenho" style="max-height: 250px;"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">📦 Últimos Produtos Cadastrados</h2>
+      <div id="latestProductsContainer">
+        <p style="color: var(--color-text-secondary);">Nenhum produto cadastrado ainda</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">🔗 Navegação Rápida</h2>
+      <div class="grid grid-4">
+        <a href="products.html" class="btn btn-primary" style="text-align: center; padding: 1rem;">Ver Produtos</a>
+        <a href="create-product.html" class="btn btn-primary" style="text-align: center; padding: 1rem;">Novo Produto</a>
+        <a href="reports.html" class="btn btn-primary" style="text-align: center; padding: 1rem;">Relatórios</a>
+        <a href="scanner.html" class="btn btn-primary" style="text-align: center; padding: 1rem;">Scanner</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/pages/dashboard.js"></script>
+</body>
+</html>

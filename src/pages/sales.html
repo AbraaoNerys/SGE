@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendas - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Vendas</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html">🏠 Início</a></li>
+        <li><a href="products.html">📦 Produtos</a></li>
+        <li><a href="sales.html" class="active">💰 Vendas</a></li>
+        <li><a href="create-product.html">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html">🔍 Scanner</a></li>
+        <li><a href="reports.html">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">💰 Nova Venda</h1>
+
+    <div class="card">
+      <h2 class="card__title">Adicionar Produtos</h2>
+
+      <form id="saleForm" class="form">
+        <div class="form__group">
+          <label for="productSelect" class="form__label">Selecione o Produto:</label>
+          <select id="productSelect" class="form__input"></select>
+        </div>
+
+        <div class="form__group">
+          <label for="saleQuantity" class="form__label">Quantidade:</label>
+          <input id="saleQuantity" type="number" class="form__input" min="1" value="1" />
+        </div>
+
+        <button type="button" id="addToCartBtn" class="btn btn-primary">Adicionar ao Carrinho</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Carrinho</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Produto</th>
+            <th>Preço (R$)</th>
+            <th>Quantidade</th>
+            <th>Subtotal (R$)</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="cartBody">
+          <tr>
+            <td colspan="5" style="text-align: center; color: var(--color-text-secondary);">Carrinho vazio</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--color-border); padding-top: 1rem;">
+        <strong style="font-size: 1.2rem;">Total: R$ <span id="saleTotal">0.00</span></strong>
+        <button id="completeSaleBtn" class="btn btn-success" disabled style="padding: 0.75rem 1.5rem; font-size: 1.1rem;">Finalizar Venda</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Vendas Recentes</h2>
+      <ul id="recentSales" style="list-style: none; padding: 0;">
+        <li style="color: var(--color-text-secondary);">Nenhuma venda registrada</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/sales.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scanner - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <h1 class="navbar__title">Scanner</h1>
+      <button class="navbar__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">☰</button>
+      <ul class="navbar__links" id="nav-links">
+        <li><a href="dashboard.html">🏠 Início</a></li>
+        <li><a href="products.html">📦 Produtos</a></li>
+        <li><a href="create-product.html">➕ Cadastrar Produto</a></li>
+        <li><a href="scanner.html" class="active">🔍 Scanner</a></li>
+        <li><a href="reports.html">📊 Relatórios</a></li>
+        <li><a href="../../index.html">🚪 Sair</a></li>
+      </ul>
+    </nav>
+    <div class="overlay" id="overlay" aria-hidden="true"></div>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">🔍 Scanner de Produtos</h1>
+
+    <div class="card">
+      <h2 class="card__title">Escanear Código de Barras</h2>
+
+      <div class="form__group">
+        <label for="barcodeInput" class="form__label">Código de Barras:</label>
+        <input
+          type="text"
+          id="barcodeInput"
+          class="form__input"
+          placeholder="Digite ou escaneie o código de barras..."
+          aria-label="Campo de código de barras"
+        >
+      </div>
+
+      <button id="scanButton" type="button" class="btn btn-primary">Escanear</button>
+
+      <div id="scanResult" class="alert alert-success" style="display: none; margin-top: 1rem;">
+        <h3>Resultado do Escaneamento:</h3>
+        <p id="productInfo"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card__title">Produto Escaneado</h2>
+      <p id="scannedProductInfo" style="color: var(--color-text-secondary);">
+        Nenhum produto escaneado ainda
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/navigation.js"></script>
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/scanner.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro - Sistema de Gerenciamento</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/navbar.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <link rel="stylesheet" href="../styles/layout.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card" style="max-width: 400px; margin: 100px auto;">
+      <h1>Registrar</h1>
+
+      <form id="registroForm" class="form">
+        <div class="form__group">
+          <label for="username" class="form__label">Usuário:</label>
+          <input
+            type="text"
+            id="username"
+            class="form__input"
+            required
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form__group">
+          <label for="password" class="form__label">Senha:</label>
+          <input
+            type="password"
+            id="password"
+            class="form__input"
+            required
+            autocomplete="new-password"
+          >
+        </div>
+
+        <button type="submit" class="form__submit">Registrar</button>
+      </form>
+
+      <p style="text-align: center; margin-top: 1rem;">
+        Já tem uma conta? <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; Sistema de Gerenciamento. Todos os direitos reservados.</p>
+  </footer>
+
+  <script src="../js/modules/storage.js"></script>
+  <script src="../js/modules/validation.js"></script>
+  <script src="../js/modules/notification.js"></script>
+  <script src="../js/pages/register.js"></script>
+</body>
+</html>
